@@ -1,0 +1,26 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Posts
+    match /posts/{postId} {
+      allow read: if true; // everyone can read posts
+      allow create: if request.auth != null; // only logged-in users
+      allow delete, update: if request.auth != null && request.auth.uid == resource.data.userId;
+    }
+
+    // Reports
+    match /reports/{reportId} {
+      allow create: if request.auth != null; // anyone logged in can report
+      allow read: if request.auth.token.email_verified == true; // only mentors (simplified check)
+    }
+
+    // Messages
+    match /messages/{msgId} {
+      allow create: if request.auth != null;
+      allow read: if request.auth != null &&
+        (request.auth.uid == resource.data.senderId ||
+         request.auth.uid == resource.data.receiverId);
+    }
+  }
+}
