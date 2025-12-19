@@ -1,50 +1,147 @@
-# Welcome to your Expo app 👋
+# SaheliCircle 🤝
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+A community-driven social platform built with React Native and Firebase, designed to connect mentors and mentees. SaheliCircle fosters meaningful conversations, knowledge sharing, and peer support through an intuitive mobile-first experience.
 
-## Get started
+## Features ✨
 
-1. Install dependencies
+- **Social Feed**: Share updates, experiences, and insights with your community
+- **Real-time Chat**: Connect directly with mentors and peers through instant messaging
+- **Post Creation**: Create rich, engaging posts to share your thoughts and advice
+- **User Authentication**: Secure login and registration with Firebase Authentication
+- **Mentor Dashboard**: Dedicated interface for mentors to manage their presence and interactions
+- **Activity Tracking**: Monitor engagement and community interactions
+- **Responsive Design**: Seamless experience across iOS, Android, and web
 
-   ```bash
-   npm install
-   ```
+## Tech Stack 🛠️
 
-2. Start the app
+- **Frontend**: React Native, Expo, TypeScript
+- **Navigation**: Expo Router (file-based routing)
+- **Backend**: Firebase (Authentication, Firestore, Storage)
+- **AI Integration**: OpenAI API for intelligent features
+- **State Management**: React hooks and context
+- **Styling**: React Native native components with custom theming
 
-   ```bash
-   npx expo start
-   ```
+## Getting Started 🚀
 
-In the output, you'll find options to open the app in a
+### Prerequisites
 
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
+- Node.js 16+ and npm
+- Expo CLI (`npm install -g expo-cli`)
+- iOS Simulator (Xcode) or Android Emulator
+- Firebase project with credentials
 
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
+### Installation
 
-## Get a fresh project
-
-When you're ready, run:
+1. Clone the repository
 
 ```bash
-npm run reset-project
+git clone <repository-url>
+cd sahelicircle
 ```
 
-This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
+2. Install dependencies
 
-## Learn more
+```bash
+npm install
+```
 
-To learn more about developing your project with Expo, look at the following resources:
+3. Configure Firebase
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
+Add your Firebase configuration to [config/firebaseConfig.js](config/firebaseConfig.js):
 
-## Join the community
+```javascript
+export const firebaseConfig = {
+  apiKey: "YOUR_API_KEY",
+  authDomain: "YOUR_AUTH_DOMAIN",
+  projectId: "YOUR_PROJECT_ID",
+  storageBucket: "YOUR_STORAGE_BUCKET",
+  messagingSenderId: "YOUR_MESSAGING_SENDER_ID",
+  appId: "YOUR_APP_ID",
+};
+```
 
-Join our community of developers creating universal apps.
+4. Start the development server
 
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+```bash
+npm start
+```
+
+5. Run on your desired platform
+
+```bash
+# iOS
+npm run ios
+
+# Android
+npm run android
+
+# Web
+npm run web
+```
+
+## Project Structure 📁
+
+```
+├── app/                    # Main app screens and routing
+│   ├── (tabs)/            # Tab-based navigation screens
+│   └── *.tsx              # Individual screens (Chat, Feed, etc.)
+├── components/            # Reusable UI components
+├── services/              # Business logic and API integration
+│   ├── authService.ts     # Authentication logic
+│   ├── firebaseClient.ts  # Firebase client setup
+│   ├── chatService.ts     # Chat functionality
+│   ├── postService.ts     # Post management
+│   └── ai.ts              # AI features (OpenAI)
+├── utils/                 # Utility functions and helpers
+├── config/                # Configuration files (Firebase, constants)
+├── constants/             # App-wide constants (colors, strings)
+└── hooks/                 # Custom React hooks
+```
+
+## Available Scripts 📝
+
+```bash
+npm start          # Start the Expo development server
+npm run ios        # Launch iOS simulator
+npm run android    # Launch Android emulator
+npm run web        # Start web development server
+npm run lint       # Run ESLint
+npm run reset-project  # Reset to a clean project state
+```
+
+## Firebase Setup 🔥
+
+This app uses Firebase for:
+- **Authentication**: User signup, login, and session management
+- **Firestore**: Real-time database for posts, messages, and user data
+- **Storage**: Storing user profiles and post media
+- **Security Rules**: See [firestore.rules](firestore.rules)
+
+## Deployment 🌐
+
+To build and deploy:
+
+```bash
+# Build for iOS
+eas build --platform ios
+
+# Build for Android
+eas build --platform android
+
+# Deploy to Expo
+eas submit
+```
+
+See [Expo documentation](https://docs.expo.dev/deploy/index/) for more details.
+
+## Contributing 🤝
+
+Contributions are welcome! Please feel free to submit issues or pull requests.
+
+## License 📄
+
+This project is licensed under the MIT License - see the LICENSE file for details.
+
+## Support 💬
+
+For questions or support, please open an issue on the repository or contact the development team.
